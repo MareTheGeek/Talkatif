@@ -3,7 +3,7 @@ import { axiosInstance } from '../lib/axios.js'
 import toast from 'react-hot-toast'
 import { io } from 'socket.io-client'
 
-const BASE_URL = 'http://localhost:8080'
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://talkatif.onrender.com'
 
 export const useAuthStore = create((set, get) => ({
   authUser: null,
@@ -83,6 +83,7 @@ export const useAuthStore = create((set, get) => ({
     const { authUser } = get()
     if (!authUser || get().socket?.connected) return
     const socket = io(BASE_URL, {
+      withCredentials: true,
       query: {
         userId: authUser._id,
       },
